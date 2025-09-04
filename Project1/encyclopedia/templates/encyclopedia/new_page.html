@@ -1,0 +1,18 @@
+{% extends "encyclopedia/layout.html" %}
+
+{% block title %} 
+    New Page 
+{% endblock %}
+
+{% block body %}
+    <h2> Create a New Page</h2>
+    {% if error %}
+        <span style="color: red;"> {{error}} </span>
+    {%endif%}
+    
+    <form method="post">
+        {% csrf_token %}
+        {{form.as_p}}
+        <button type="submit">save</button>
+    </form>
+{% endblock %}
