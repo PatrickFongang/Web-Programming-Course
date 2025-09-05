@@ -6,7 +6,7 @@ import random
 from . import util
 
 from django import forms
-// zrobic usuwanie stron
+
 def index(request):
     return render(request, "encyclopedia/index.html", {
         "entries": util.list_entries()
@@ -84,3 +84,14 @@ def random_entry(request):
     entries=util.list_entries()
     title=random.choice(entries)
     return HttpResponseRedirect(reverse("entry", args=[title]))
+
+def delete(request):
+    if request.method=="POST":
+        titles=request.POST.getlist("title") 
+        util.delete_entries(*titles)
+        return HttpResponseRedirect(reverse("index"))
+    else:
+        entries=util.list_entries()
+        return render(request, "encyclopedia/delete.html", {
+            "entries": entries
+        })

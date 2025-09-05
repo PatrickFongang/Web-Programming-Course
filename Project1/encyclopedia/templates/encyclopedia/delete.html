@@ -1,0 +1,18 @@
+{% extends "encyclopedia/layout.html" %}
+{% block title %}
+    Delete Page 
+{% endblock %}
+
+{% block body %}
+    <h2 style="color: red;">Delete Pages</h2>
+    <form action="{% url 'delete' %}" method="post">
+        {% csrf_token %}
+        <p>Select the pages you want to delete:</p>
+        {% for entry in entries %}
+        <input type="checkbox" name="title" value="{{entry}}">
+        {{entry}}
+        <br>
+        {% endfor %}
+        <button type="submit" class="btn btn-danger">Delete Selected Pages</button>
+    </form>
+{% endblock %}
