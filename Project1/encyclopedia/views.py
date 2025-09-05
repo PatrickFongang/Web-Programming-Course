@@ -2,10 +2,11 @@ from django.shortcuts import render
 from django.http import HttpResponseRedirect
 from django.urls import reverse
 import markdown2
+import random
 from . import util
 
 from django import forms
-
+// zrobic usuwanie stron
 def index(request):
     return render(request, "encyclopedia/index.html", {
         "entries": util.list_entries()
@@ -61,3 +62,25 @@ def new_page(request):
     return render(request, "encyclopedia/new_page.html",{
         "form": form
     })
+
+def edit(request, title):
+    if request.method == "POST":
+        form = NewForm(request.POST)
+        if form.is_valid():
+            content=form.cleaned_data["content"]
+            title=form.cleaned_data["title"]
+            util.save_entry(title, content)
+            return HttpResponseRedirect(reverse("entry", args=[title]))
+    else:
+        entry_content=util.get_entry(title)
+        form=NewForm(initial={"title": title, "content": entry_content})
+        form.fields["title"].widget.attrs['readonly'] = True
+    return render(request, "encyclopedia/edit.html", {
+        "form": form,
+        "title": title
+    })
+
+def random_entry(request):
+    entries=util.list_entries()
+    title=random.choice(entries)
+    return HttpResponseRedirect(reverse("entry", args=[title]))

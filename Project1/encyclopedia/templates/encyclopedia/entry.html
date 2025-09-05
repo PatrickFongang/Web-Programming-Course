@@ -5,6 +5,7 @@
 {% endblock %}
 
 {% block body %}
+    <a style="position: absolute; right: 20px;" href="{% url 'edit' title %}">Edit Page</a>
     <div>
         {{ content|safe }}
     </div>
