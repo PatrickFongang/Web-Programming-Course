@@ -1,0 +1,16 @@
+{% extends "auctions/layout.html" %}
+
+{% block title %}
+    Listings in {{ category }} Category
+{% endblock %}
+
+{% block body %}
+    <h2>Listings in {{ category }} Category</h2>
+    {% if listings %}
+        {% for listing in listings %}
+            {% include 'auctions/listing_card.html' %}
+        {% endfor %}
+    {% else %}
+        <p>No active listings in this category.</p>
+    {% endif %}
+{% endblock %}

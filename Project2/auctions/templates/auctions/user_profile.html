@@ -1,0 +1,23 @@
+{% extends "auctions/layout.html" %}
+
+{% block title %}
+    Profile - {{ profile_user.username }}
+{% endblock %}
+
+{% block body %}
+    <h2>User Profile: {{ viewed_user.username }}</h2>
+    <p><strong>Member since:</strong> {{ viewed_user.date_joined }}</p>
+    <p><strong>Email:</strong> {{ viewed_user.email }}</p>
+    <p><strong>Total Listings:</strong> {{ listings.count }}</p>
+    {% if viewed_user.bio %}
+        <p><strong>Bio:</strong> {{ viewed_user.bio }}</p>
+    {% endif %}
+    <h3>Active Listings of {{ viewed_user.username }}:</h3>
+    {% if listings %}
+        {% for listing in listings %}
+            {% include 'auctions/listing_card.html' %}
+        {% endfor %}
+    {% else %}
+        <p>This user has not created any listings yet.</p>
+    {% endif %}
+{% endblock %}

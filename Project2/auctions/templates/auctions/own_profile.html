@@ -1,0 +1,57 @@
+{% extends "auctions/layout.html" %}
+
+{% block title %}
+    Profile - {{ user.username }}
+{% endblock %}
+
+{% block body %}
+    <p><strong>User Profile:</strong> {{ user.username }}</p>
+    <p><strong>Your Email:</strong> {{ user.email }}</p>
+    <p><strong>Total Listings Created:</strong> {{ listings.count }}</p>
+    <p><a href="{% url 'edit_bio' %}"><strong>Your Bio:</strong></a></p>
+    {% if user.bio %}
+        <p>{{ user.bio }}</p>
+    {% else %}
+        <p>You have not set a bio yet.</p>
+    {% endif %}
+    <p><strong>Member since:</strong> {{ user.date_joined }}</p>
+    <h3>Listings Created:</h3>
+    {% if listings %}
+        <ul>
+            {% for listing in listings %}
+                <li>
+                    <a href="{% url 'listing' listing.id %}">{{ listing.title }}</a> - ${{ listing.price }} - {% if listing.active %}Active{% else %}Closed{% endif %}
+                </li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <p>You have not created any listings yet.</p>
+    {% endif %}
+
+    <h3>Your Bids:</h3>
+    {% if bids %}
+        <ul>
+            {% for bid in bids %}
+                {% if bid.listing.active %}
+                    <li>
+                        <a href="{% url 'listing' bid.listing.id %}">{{ bid.listing.title }}</a> - Your Bid: ${{ bid.amount }} on {{ bid.created_at }}
+                    </li>
+                {% endif %}
+            {% endfor %}
+        </ul>
+    {% else %}
+        <p>You have not placed any bids yet.</p>
+    {% endif %}
+    <h3>Auction Wins:</h3>
+    {% if won_listings %}
+        <ul>
+            {% for listing in won_listings %}
+                <li>
+                    <a href="{% url 'listing' listing.id %}">{{ listing.title }}</a> - Winning Bid: ${{ listing.price }}
+                </li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <p>You have not won any auctions yet.</p>
+    {% endif %}
+{% endblock %}

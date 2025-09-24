@@ -1,0 +1,15 @@
+{% extends "auctions/layout.html" %}
+{% block title %}
+    Own Profile - {{ user.username }}
+{% endblock %}
+
+{% block body %}
+    <h2>Edit Your Bio</h2>
+    <form action="{% url 'edit_bio' %}" method="post">
+        {% csrf_token %}
+        <div class="form-group">
+            <textarea class="form-control" name="bio" rows="5" placeholder="Enter your bio here...">{% if user.bio %}{{ user.bio }}{% endif %}</textarea>
+        </div>
+        <input class="btn btn-primary" type="submit" value="Save Bio">
+    </form>
+{% endblock %}

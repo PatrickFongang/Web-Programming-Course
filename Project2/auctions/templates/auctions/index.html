@@ -1,0 +1,11 @@
+{% extends "auctions/layout.html" %}
+
+{% block body %}
+    <h2>Active Listings</h2>
+
+    {% for listing in listings %}
+        {% include 'auctions/listing_card.html' %}
+        {% empty %}
+            <p>No active listings available.</p>
+    {% endfor %}
+{% endblock %}

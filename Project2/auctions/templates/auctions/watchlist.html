@@ -1,0 +1,16 @@
+{% extends 'auctions/layout.html' %}
+
+{% block title %}
+    watchlist
+{% endblock %}
+
+{% block body %}
+    <h2> Your Watchlist </h2>    
+    {% if watchlist %}
+        {% for listing in watchlist %}
+            {% include 'auctions/listing_card.html' with listing=listing.listing %}
+        {% endfor %}
+    {% else %}
+        <p>Your watchlist is empty.</p>
+    {% endif %}
+{% endblock %}
