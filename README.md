@@ -19,8 +19,8 @@ Podczas realizacji kursu zdobyłem praktyczne doświadczenie z zakresu:
 
 ## Technologie
 
-- **Python 3.x**
+- **Python**
 - **Django**
-- **JavaScript (ES6+)**
-- **HTML5 / CSS3 / Bootstrap**
+- **JavaScript**
+- **HTML / CSS / Bootstrap**
 - **SQLite / PostgreSQL**
