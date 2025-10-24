@@ -9,7 +9,7 @@ Zrealizowałem wszystkie projekty kursowe poza **Project 4** i **Final Project**
 
 Podczas realizacji kursu zdobyłem praktyczne doświadczenie z zakresu:
 
-- Tworzenia i stylowania stron przy użyciu **HTML5**, **CSS3** i **Bootstrap**  
+- Tworzenia i stylowania stron przy użyciu **HTML**, **CSS** i **Bootstrap**  
 - Programowania interaktywnego frontendu w **JavaScript** (DOM, fetch, SPA)  
 - Budowania backendu w **Pythonie** z użyciem **Django**  
 - Tworzenia i migracji modeli w bazach danych **SQLite / PostgreSQL**  
