@@ -1,26 +1,36 @@
-# Harvard Web Programming Course
+# CS50W: Web Programming with Python and JavaScript
 
-Repozytorium zawiera moje rozwiązania projektów i zadań z kursu **CS50’s Introduction to Web Programming with Python and JavaScript** prowadzonego przez Harvard University.
+This repository contains my project solutions for **CS50’s Web Programming with Python and JavaScript**, an advanced course from Harvard University that picks up where CS50x leaves off.
 
-Kurs skupia się na tworzeniu dynamicznych aplikacji webowych z wykorzystaniem **HTML**, **CSS**, **JavaScript**, **Python (Django)** i baz danych.  
-Zrealizowałem wszystkie projekty kursowe poza **Project 4** i **Final Project**.
+The course dives deep into the design and implementation of dynamic web applications. I have successfully completed all course projects, including **Project 0 (Search)**, **Project 1 (Wiki)**, **Project 2 (Commerce)**, and **Project 3 (Mail)**.
 
-## Czego się nauczyłem
-
-Podczas realizacji kursu zdobyłem praktyczne doświadczenie z zakresu:
-
-- Tworzenia i stylowania stron przy użyciu **HTML**, **CSS** i **Bootstrap**  
-- Programowania interaktywnego frontendu w **JavaScript** (DOM, fetch, SPA)  
-- Budowania backendu w **Pythonie** z użyciem **Django**  
-- Tworzenia i migracji modeli w bazach danych **SQLite / PostgreSQL**  
-- Obsługi formularzy, sesji i autoryzacji użytkowników  
+> [!IMPORTANT]
+> Note: **Project 4 (Network)** and the **Final Project** are currently in progress or not included in this repository.
 
 ---
 
-## Technologie
+## 🎓 Learning Outcomes & Technical Skills
 
-- **Python**
-- **Django**
-- **JavaScript**
-- **HTML / CSS / Bootstrap**
-- **SQLite / PostgreSQL**
+Throughout this course, I have gained hands-on experience in full-stack web development, focusing on:
+
+* **Front-End Design:** Crafting responsive and modern user interfaces using **HTML5**, **CSS3**, and the **Bootstrap** framework.
+* **Dynamic Client-Side Logic:** Developing interactive features with **JavaScript**, including DOM manipulation, event handling, and asynchronous requests (**Fetch API**).
+* **Single Page Applications (SPAs):** Learning to build seamless user experiences that update content without reloading the page.
+* **Back-End Development:** Architecting server-side logic and RESTful APIs using **Python** and the **Django** framework.
+* **Database Management:** Designing relational schemas, managing migrations, and performing complex queries with **SQLite** and **PostgreSQL**.
+* **Security & State:** Implementing user **authentication**, session management, and secure form processing.
+
+---
+
+## 🛠️ Tech Stack
+
+* **Languages:** Python, JavaScript, HTML, CSS, SQL
+* **Frameworks:** Django, Bootstrap
+* **Databases:** PostgreSQL, SQLite
+* **Tools:** Git, GitHub, Pip, Template Engines (Jinja2/Django Templates)
+
+---
+
+## 🔗 Official Course Link
+
+Learn more about the curriculum: [CS50W - Harvard University](https://cs50.harvard.edu/web/)
